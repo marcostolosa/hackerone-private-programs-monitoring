@@ -1,69 +1,79 @@
-# HackerOne Private Programs Monitor
+# HackerOne Private Programs Monitoring
 
-A simple Bash script to monitor **private HackerOne programs** by utilizing the Wayback Machine. This script detects newly discovered private submission URLs automatically.
+This repository contains a **Bash script** that continuously monitors HackerOne for newly discovered private submission URLs and sends real-time alerts to Discord via a webhook.
 
----
+## ✨ Features
 
-## 🔍 What Does This Script Do?
+* **Automated Monitoring**: Uses `waybackurls` to scan HackerOne for URLs.
+* **Change Detection**: Compares results with previous scans and detects only *new* URLs.
+* **Discord Integration**: Sends notifications to a Discord channel using a webhook with safe JSON encoding.
+* **Color-Coded Output**:
 
-- Fetches all archived URLs from `hackerone.com` via the [waybackurls](https://github.com/tomnomnom/waybackurls) tool.
-- Filters only the URLs containing `/embedded_submissions/new` — these are typically links to new private programs.
-- Compares the current fetched URLs with previous ones.
-- If new links are found, it prints them and appends them to a file named `new_discoveries.txt`.
-- Otherwise, it reports that no new links were found.
+  * ✅ Green: New links found
+  * ❌ Red: No new links / errors
+  * 🔵 Blue: Informational messages (script start, finish, etc.)
+  * 🟡 Yellow: Waiting mode with progress bar
+* **Progress Bar**: Displays a live progress bar that updates every minute, showing how much of the waiting period (24 hours) has elapsed.
+* **Logging**: All events are logged to `log.txt` for auditing.
 
----
+## 🛠 Requirements
 
-## 📦 Files
-
-- `monitor.sh` — The main Bash script.
-- `README.md` — This documentation file.
-
----
-
-## ⚙️ Requirements
-
-- **waybackurls**  
-  Install via:
-  ```bash
-  go install github.com/tomnomnom/waybackurls@latest
-  ```
-
-or visit: [https://github.com/tomnomnom/waybackurls](https://github.com/tomnomnom/waybackurls)
-
----
+* `bash`
+* `waybackurls`
+* `jq` (optional, for safe JSON encoding)
+* `curl`
 
 ## 🚀 Usage
 
-1. **Clone the repository:**
+1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Ibraheem7304/hackerone-private-programs-monitor.git
-   cd hackerone-private-programs-monitor
+   git clone https://github.com/yourusername/h1-monitor.git
+   cd h1-monitor
    ```
 
-2. **Run the script:**
+2. Make the script executable:
 
    ```bash
-   bash monitor.sh
+   chmod +x monitor.sh
    ```
 
-3. **Check the output:**
+3. Run the script:
 
-   * New discovered private submission links will appear in your terminal.
-   * They will also be saved in `new_discoveries.txt`.
+   ```bash
+   ./monitor.sh
+   ```
 
----
+The script will:
 
-## 📝 Notes
+* Start a scan
+* Detect new private submission URLs
+* Send a Discord notification
+* Wait for 24 hours before running again (with progress bar)
 
-* This technique is not new; many researchers have manually used `waybackurls` to monitor private programs.
-* The real value here is **automation** — the script runs instantly and informs you of new private programs as soon as they appear.
-* You can easily integrate this with a cron job or notification system for real-time alerts.
+## ⚙️ Configuration
 
----
+* Update the following variables in the script as needed:
 
-## 📚 Related Writeup
+  ```bash
+  PREVIOUS_RESULTS="prev_results.txt"
+  CURRENT_RESULTS="current_results.txt"
+  NEW_DISCOVERIES="new_discoveries.txt"
+  LOG_FILE="log.txt"
 
-Full write-up with explanation and real-life usage:
-👉 [Read on Medium](https://medium.com/@Ibraheem0x49/monitor-private-hackerone-programs-using-wayback-machine-how-i-caught-a-high-severity-bug-on-day-01bc94373115)
+  DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/your_webhook_here"
+  ```
+
+## 📂 Files
+
+* `monitor.sh` → Main monitoring script
+* `prev_results.txt` → Stores previous scan results
+* `current_results.txt` → Stores current scan results
+* `new_discoveries.txt` → Stores all discovered new links
+* `log.txt` → Script logs
+
+## ⚠️ Disclaimer
+
+I am **not a professional programmer**, just someone who knows a bit of Bash scripting and built this tool to automate monitoring. If you can improve the script or add new features, I’d be happy to see your contributions!
+
+🔗 **Feel free to fork this project, submit pull requests, or open issues to suggest improvements!**
